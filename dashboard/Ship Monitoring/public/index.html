@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet (Map) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <title>Ship Monitoring ITS</title>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h3>SHIP LOAD MONITORING ITS</h3>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Map Section -->
+        <section class="map">
+            <div class="left-up-box">
+                <div class="left-box">
+                    <div class="level">
+                        <div class="title-sea">
+                            <span class="top">Cargo Loaded</span>
+                            <span class="down">Total</span>
+                        </div>
+                        <div id="val-load" class="value-sea">
+                            10.15
+                        </div>
+                        <div class="unit-sea">
+                            ml
+                        </div>
+                    </div>
+                    <div class="point">
+                        <div class="title-info">
+                            DETAIL POINT INFO
+                        </div>
+                        <div class="title">
+                            <div class="text-view">
+                                <span>Latitude</span><span>:</span><span id="val-lat">-7.85996589</span>
+                                <span>Longitude</span><span>:</span><span id="val-lon">112.85996589</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="right-box">
+                    <div class="level">
+                        <div class="title-sea">
+                            <span class="top">MoM</span>
+                            <span class="down">Mean of Means</span>
+                        </div>
+                        <div id="val-sea" class="value-sea">
+                            10.15
+                        </div>
+                        <div class="unit-sea">
+                            cm
+                        </div>
+                    </div>
+                    <div class="setting-box">
+                        <div class="setting-bot">
+                            <button type="button" class="settingBtn" id="settingBtn" data-bs-toggle="modal" data-bs-target="#inputModal">Settings</button>
+                            <button type="button" class="exportBtn" id="exportBtn" data-bs-toggle="modal" data-bs-target="#exportModal">Export</button>
+                        </div>
+                        <div class="setting-top">
+                            <div id="record" class="recordBtn">Initial</div>
+                            <div id="recordin" class="recordinBtn">Intermediate</div>
+                            <div id="final" class="finalBtn">Final</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="view" id="map-view">
+                
+            </div>
+        </section>
+
+        <!-- Ship Section -->
+        <section class="ship">
+            <div class="dir-title">
+                <div class="half">
+                    <div class="port-title">
+                        <h4 class="port">PORT</h4>
+                    </div>
+                </div>
+                <div class="half">
+                    <div class="starboard-title">
+                        <h4 class="starboard">STARBOARD</h4>
+                    </div>
+                </div>
+                
+                
+            </div>
+            <div class="details">
+                <!-- Tank 1 -->
+                <div class="tank-box tank1">
+                    <span class="title">
+                        <div class="title-val">Forward</div>
+                        <div class="title-alert">
+                            <span id="FS-alert" class="danger">&#9888;</span>
+                        </div>
+                    </span>
+                    <span class="title2">Sea-Sensor</span>
+                    <span class="value">
+                        <div id="tank-vol4" class="val-tank">
+                            18.999
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="FS-title">Tank-Sensor</span>
+                    <span class="value">
+                        <div id="tank4" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="FS-title2">Load</span>
+                    <span class="value">
+                        <div id="load4" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            ml<sup></sup>
+                        </div>
+                    </span>
+                    <!-- <span class="unit">cm</span> -->
+                </div>
+                <svg class="tank1-line" width="208" height="227" viewBox="0 0 208 227" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M125 201.5V225H1.5" stroke="#ffffff" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <!-- Tank 2 -->
+                <div class="tank-box tank2">
+                    <span class="title">
+                        <div class="title-val">Middle</div>
+                        <div class="title-alert">
+                            <span id="MS-alert" class="danger">&#9888;</span>
+                        </div>
+                    </span>
+                    <span class="title2">Sea-Sensor</span>
+                    <span class="value">
+                        <div id="tank-vol5" class="val-tank">
+                            18.999
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="MS-title">Tank-Sensor</span>
+                    <span class="value">
+                        <div id="tank5" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="MS-title2">Load</span>
+                    <span class="value">
+                        <div id="load5" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            ml<sup></sup>
+                        </div>
+                    </span>
+                </div>
+                <svg class="tank2-line" width="203" height="202" viewBox="0 0 203 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60.5 104H1.5" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <!-- Tank 3 -->
+                <div class="tank-box tank3">
+                    <span class="title">
+                        <div class="title-val">After</div>
+                        <div class="title-alert">
+                            <span id="AS-alert" class="danger">&#9888;</span>
+                        </div>
+                    </span>
+                    <span class="title2">Sea-Sensor</span>
+                    <span class="value">
+                        <div id="tank-vol6" class="val-tank">
+                            18.999
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="AS-title">Tank-Sensor</span>
+                    <span class="value">
+                        <div id="tank6" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="AS-title2">Load</span>
+                    <span class="value">
+                        <div id="load6" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            ml<sup></sup>
+                        </div>
+                    </span>
+                </div>
+                <svg class="tank3-line" width="205" height="219" viewBox="0 0 205 219" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M122.5 20.5V1.5H1.5" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <!-- Tank 4 -->
+                <div class="tank-box tank4">
+                    <span class="title">
+                        <div class="title-val">Forward</div>
+                        <div class="title-alert">
+                            <span id="FP-alert" class="danger">&#9888;</span>
+                        </div>
+                    </span>
+                    <span class="title2">Sea-Sensor</span>
+                    <span class="value">
+                        <div id="tank-vol1" class="val-tank">
+                            18.999
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="FP-title">Tank-Sensor</span>
+                    <span class="value">
+                        <div id="tank1" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="FP-title2">Load</span>
+                    <span class="value">
+                        <div id="load1" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            ml<sup></sup>
+                        </div>
+                    </span>
+                </div>
+                <svg class="tank4-line" width="208" height="227" viewBox="0 0 208 227" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M85 201.5V225H500.5" stroke="#ffffff" stroke-opacity="0.8" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+                <!-- Tank 5 -->
+                <div class="tank-box tank5">
+                    <span class="title">
+                        <div class="title-val">Middle</div>
+                        <div class="title-alert">
+                            <span id="MP-alert" class="danger">&#9888;</span>
+                        </div>
+                    </span>
+                    <span class="title2">Sea-Sensor</span>
+                    <span class="value">
+                        <div id="tank-vol2" class="val-tank">
+                            18.999
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="MP-title">Tank-Sensor</span>
+                    <span class="value">
+                        <div id="tank2" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2"  id="MP-title2">Load</span>
+                    <span class="value">
+                        <div id="load2" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            ml<sup></sup>
+                        </div>
+                    </span>
+                </div>
+                <svg class="tank5-line" width="203" height="202" viewBox="0 0 203 202" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60.5 104H1.5" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <!-- Tank 6 -->
+                <div class="tank-box tank6">
+                    <span class="title">
+                        <div class="title-val">After</div>
+                        <div class="title-alert">
+                            <span id="AP-alert" class="danger">&#9888;</span>
+                        </div>
+                    </span>
+                    <span class="title2">Sea-Sensor</span>
+                    <span class="value">
+                        <div id="tank-vol3" class="val-tank">
+                        18.999
+                    </div>
+                    <div class="val-unit">
+                        cm
+                    </div>
+                </span>
+                <span class="title2" id="AP-title">Tank-Sensor</span>
+                <span class="value">
+                        <div id="tank3" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            cm
+                        </div>
+                    </span>
+                    <span class="title2" id="AP-title2">Load</span>
+                    <span class="value">
+                        <div id="load3" class="val-tank">
+                            200
+                        </div>
+                        <div class="val-unit">
+                            ml<sup></sup>
+                        </div>
+                    </span>
+                    <!-- <span class="unit">cm</span> -->
+                </div>
+                <svg class="tank6-line" width="205" height="219" viewBox="0 0 205 219" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M85 20.5V1.5H500.5" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <!-- Ship -->
+                <svg class="ship-body" viewBox="0 0 136 774" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M67.5027 0.0118661C45.9259 1.16893 2.80798 33.5566 1.00135 154.399C-0.812154 275.702 0.245716 384.781 1.00134 424.157L1.00133 633.466L1.00133 690.893L13.3432 773.256L67.5026 773.256L67.7482 773.256L121.908 773.256L134.249 690.893L134.249 633.466L134.25 424.158C135.005 384.781 136.063 275.702 134.25 154.399C132.443 33.5566 89.325 1.16895 67.7482 0.0118849L67.7482 2.96137e-06C67.7073 0.00176104 67.6663 0.00363236 67.6252 0.00561732C67.5843 0.00363935 67.5434 0.00177426 67.5027 2.17322e-05L67.5027 0.0118661Z" fill="#9A4025"/>
+                    <rect width="136.012" height="45.3375" transform="matrix(-4.37114e-08 1 1 4.37114e-08 81.6075 132.99)" fill="#602919" id="FS-tank"/>
+                    <rect width="136.012" height="45.3375" transform="matrix(-4.37114e-08 1 1 4.37114e-08 81.6075 304.265)" fill="#602919" id="MS-tank"/>
+                    <rect width="136.012" height="45.3375" transform="matrix(-4.37114e-08 1 1 4.37114e-08 81.6075 475.54)" fill="#602919" id="AS-tank"/>
+                    <rect width="136.012" height="45.3375" transform="matrix(-4.37114e-08 1 1 4.37114e-08 11.0825 132.99)" fill="#602919" id="FP-tank"/>
+                    <rect width="136.012" height="45.3375" transform="matrix(-4.37114e-08 1 1 4.37114e-08 11.0825 304.265)" fill="#602919" id="MP-tank"/>
+                    <rect width="136.012" height="45.3375" transform="matrix(-4.37114e-08 1 1 4.37114e-08 11.0825 475.54)" fill="#602919" id="AP-tank"/>
+                </svg>                                    
+            </div>
+        </section>
+        <div class="modal fade" id="inputModal" tabindex="-1" aria-labelledby="inputModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="inputModalLabel">Input Necessarry Parameter</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h2>General Parameter</h2>
+                        <form id="dimensionsForm">
+                            <div class="mb-3">
+                                <label for="LAInput" class="form-label">LA</label>
+                                <input type="number" class="form-control" id="LAInput" placeholder="Enter LA Input" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="LBPInput" class="form-label">LBP</label>
+                                <input type="number" class="form-control" id="LBPInput" placeholder="Enter LBP Input" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="LFInput" class="form-label">LF</label>
+                                <input type="number" class="form-control" id="LFInput" placeholder="Enter LF Input" required>
+                            </div>
+                        </form>
+                        <h2>Initial Consum</h2>
+                        <form id="dimensionsForm">
+                            <div class="mb-3">
+                                <label for="foInit" class="form-label">Fuel Oil</label>
+                                <input type="number" class="form-control" id="foInit" placeholder="Enter foInit" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="doInit" class="form-label">Diesel Oil</label>
+                                <input type="number" class="form-control" id="doInit" placeholder="Enter doInit" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loInit" class="form-label">LO</label>
+                                <input type="number" class="form-control" id="loInit" placeholder="Enter loInit" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="fwInit" class="form-label">Fresh Water</label>
+                                <input type="number" class="form-control" id="fwInit" placeholder="Enter fwInit" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bwInit" class="form-label">Ballast Water</label>
+                                <input type="number" class="form-control" id="bwInit" placeholder="Enter bwInit" required>
+                            </div>
+                        </form>
+                        <h2>Final Consum</h2>
+                        <form id="dimensionsForm">
+                            <div class="mb-3">
+                                <label for="foFinal" class="form-label">Fuel Oil</label>
+                                <input type="number" class="form-control" id="foFinal" placeholder="Enter foFinal" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="doFinal" class="form-label">Diesel Oil</label>
+                                <input type="number" class="form-control" id="doFinal" placeholder="Enter doFinal" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loFinal" class="form-label">LO</label>
+                                <input type="number" class="form-control" id="loFinal" placeholder="Enter loFinal" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="fwFinal" class="form-label">Fresh Water</label>
+                                <input type="number" class="form-control" id="fwFinal" placeholder="Enter fwFinal" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="bwFinal" class="form-label">Ballast Water</label>
+                                <input type="number" class="form-control" id="bwFinal" placeholder="Enter bwFinal" required>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" id="saveButton">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="exportModal" tabindex="-1" aria-labelledby="exportModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="exportModalLabel">Choose Timestamp</h5>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                  <select id="timestampSelect" class="form-select"></select>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-primary" id="calculateBtn">Calculate</button>
+                </div>
+              </div>
+            </div>
+        </div>
+        <div id="custom-alert" class="alert hidden">
+            <div class="alert-box">
+              <h2 id="alert-title">Alert</h2>
+              <p id="alert-message">Main message goes here.</p>
+              <small id="alert-info" class="info-text">Additional info or guidance.</small>
+              <button id="alert-ok">OK</button>
+            </div>
+          </div>
+    </main>
+
+    <!-- Script Leaflet (Map) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Script Custom -->
+    <script type="module" src="script.js"></script>
+    <script type="module">
+        import { initializeApp} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, get,child, orderByKey, startAt,endAt,query, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAYYuIKt8QEDSOL0OPXibt3Ev2hRU2rTcU",
+            authDomain: "ship-monitoring-its.firebaseapp.com",
+            databaseURL: "https://ship-monitoring-its-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "ship-monitoring-its",
+            storageBucket: "ship-monitoring-its.firebasestorage.app",
+            messagingSenderId: "125517857279",
+            appId: "1:125517857279:web:5bb593f3d481049e2867ca"
+        };
+      
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+      
+        const modalElement = document.getElementById("inputModal");
+        modalElement.addEventListener('show.bs.modal', async () => {
+            const db = getDatabase();
+            const parametersRef = ref(db, '/');
+
+            try {
+                const snapshot = await get(parametersRef);
+                if (snapshot.exists()) {
+                const data = snapshot.val();
+
+                document.getElementById("LAInput").value = data.parameter.LA || '';
+                document.getElementById("LBPInput").value = data.parameter.LBP || '';
+                document.getElementById("LFInput").value = data.parameter.LF || '';
+
+                // document.getElementById("topDraftInit").value = data.parameter.draft.initial.top.val || '';
+                // document.getElementById("botDraftInit").value = data.parameter.draft.initial.bot.val || '';
+                // document.getElementById("topDisplInit").value = data.parameter.draft.initial.top.displ || '';
+                // document.getElementById("botDisplInit").value = data.parameter.draft.initial.bot.displ || '';
+                // document.getElementById("topTpcInit").value = data.parameter.draft.initial.top.tpc || '';
+                // document.getElementById("botTpcInit").value = data.parameter.draft.initial.bot.tpc || '';
+                // document.getElementById("topLcfInit").value = data.parameter.draft.initial.top.lcf || '';
+                // document.getElementById("botLcfInit").value = data.parameter.draft.initial.bot.lcf || '';
+
+                // document.getElementById("topDraftFinal").value = data.parameter.draft.final.top.val || '';
+                // document.getElementById("botDraftFinal").value = data.parameter.draft.final.bot.val || '';
+                // document.getElementById("topDisplFinal").value = data.parameter.draft.final.top.displ || '';
+                // document.getElementById("botDisplFinal").value = data.parameter.draft.final.bot.displ || '';
+                // document.getElementById("topTpcFinal").value = data.parameter.draft.final.top.tpc || '';
+                // document.getElementById("botTpcFinal").value = data.parameter.draft.final.bot.tpc || '';
+                // document.getElementById("topLcfFinal").value = data.parameter.draft.final.top.lcf || '';
+                // document.getElementById("botLcfFinal").value = data.parameter.draft.final.bot.lcf || '';
+
+                document.getElementById("foInit").value = data.parameter.draft.initial.fo || '';
+                document.getElementById("doInit").value = data.parameter.draft.initial.do || '';
+                document.getElementById("loInit").value = data.parameter.draft.initial.lo || '';
+                document.getElementById("fwInit").value = data.parameter.draft.initial.fw || '';
+                document.getElementById("bwInit").value = data.parameter.draft.initial.bw || '';
+
+                document.getElementById("foFinal").value = data.parameter.draft.final.fo || '';
+                document.getElementById("doFinal").value = data.parameter.draft.final.do || '';
+                document.getElementById("loFinal").value = data.parameter.draft.final.lo || '';
+                document.getElementById("fwFinal").value = data.parameter.draft.final.fw || '';
+                document.getElementById("bwFinal").value = data.parameter.draft.final.bw || '';
+                } else {
+                console.log("No data available");
+                }
+            } catch (error) {
+                console.error("Error fetching data: ", error);
+            }
+        });
+        document.getElementById("saveButton").addEventListener("click", async () => {
+            const db = getDatabase();
+            const parametersRef = ref(db, '/parameter');
+            const modalElement = document.getElementById("inputModal");
+
+            const updatedData = {
+                LA: parseFloat(document.getElementById("LAInput").value) || 0,
+                LBP: parseFloat(document.getElementById("LBPInput").value) || 0,
+                LF: parseFloat(document.getElementById("LFInput").value) || 0,
+                draft: {
+                    initial: {
+                        fo: parseFloat(document.getElementById("foInit").value) || 0,
+                        do: parseFloat(document.getElementById("doInit").value) || 0,
+                        lo: parseFloat(document.getElementById("loInit").value) || 0,
+                        fw: parseFloat(document.getElementById("fwInit").value) || 0,
+                        bw: parseFloat(document.getElementById("bwInit").value) || 0
+                    },
+                    final: {
+                        fo: parseFloat(document.getElementById("foFinal").value) || 0,
+                        do: parseFloat(document.getElementById("doFinal").value) || 0,
+                        lo: parseFloat(document.getElementById("loFinal").value) || 0,
+                        fw: parseFloat(document.getElementById("fwFinal").value) || 0,
+                        bw: parseFloat(document.getElementById("bwFinal").value) || 0
+                    }
+                }
+            };
+
+            try {
+                await update(parametersRef, updatedData);
+                alert("Parameters saved to Firebase!");
+                const modale = bootstrap.Modal.getInstance(document.getElementById('inputModal'));
+                modale.hide();
+            } catch (error) {
+                console.error("Error saving data:", error);
+                alert("Failed to save data. Check console for details.");
+            }
+            });
+      </script>
+</body>
+</html>
